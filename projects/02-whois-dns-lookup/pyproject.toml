@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "domain-recon"
+version = "0.1.0"
+description = "OSINT CLI tool for DNS, WHOIS, SSL, and geolocation lookups"
+requires-python = ">=3.10"
+dependencies = [
+    "dnspython>=2.4,<3",
+    "python-whois>=0.9,<1",
+    "requests>=2.31,<3",
+    "rich>=13.0,<14",
+]
+
+[project.scripts]
+domain-recon = "domain_recon.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/domain_recon"]

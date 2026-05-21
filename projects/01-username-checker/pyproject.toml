@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "username-checker"
+version = "0.1.0"
+description = "OSINT CLI tool to check username existence across social platforms"
+requires-python = ">=3.10"
+dependencies = [
+    "aiohttp>=3.9,<4",
+    "rich>=13.0,<14",
+]
+
+[project.scripts]
+username-checker = "username_checker.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/username_checker"]
